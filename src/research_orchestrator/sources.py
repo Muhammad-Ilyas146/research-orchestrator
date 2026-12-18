@@ -17,8 +17,7 @@ from .config import Settings
 
 WIKI_API = "https://en.wikipedia.org/w/api.php"
 USER_AGENT = (
-    "research-orchestrator/0.2 "
-    "(https://github.com/Muhammad-Ilyas146/research-orchestrator)"
+    "research-orchestrator/0.2 (https://github.com/Muhammad-Ilyas146/research-orchestrator)"
 )
 SKIP_SECTIONS = {
     "references",
