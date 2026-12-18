@@ -62,6 +62,15 @@ jobs:
       - name: Summary
         if: always()
         run: grep -E '^\|' eval.txt >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Print results
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          p = pathlib.Path("eval/results/eval.json")
+          if p.exists():
+              print("EVAL_JSON " + json.dumps(json.loads(p.read_text()), separators=(",", ":")))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:

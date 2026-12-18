@@ -152,6 +152,22 @@ def table(s: dict, n: int) -> str:
     return "\n".join(lines)
 
 
+def per_topic(rows: list[dict]) -> str:
+    def cell(r: dict) -> str:
+        j = r["judge"]
+        return f"{r['coverage']:.0%} cited, {j['supported']}/{j['judged']} supported"
+
+    lines = ["| Topic | Single LLM call | Multi-agent graph | Critic |", "|---|---|---|---|"]
+    for r in rows:
+        g = r["graph"]
+        verdict = "approved" if g["approved"] else "revision limit"
+        lines.append(
+            f"| {r['id']} | {cell(r['single_call'])} | {cell(g)} | {verdict}, "
+            f"{g['revisions']} revision(s) |"
+        )
+    return "\n".join(lines)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int)
@@ -193,7 +209,8 @@ def main() -> None:
         json.dumps({"model": settings.llm_model, "summary": s, "rows": rows}, indent=2)
     )
     print("\n" + table(s, len(rows)))
-    print(f"\nTotal LLM calls including judging: {llm.usage.calls}")
+    print("\n" + per_topic(rows))
+    print(f"\nLLM calls in this run, including judging: {llm.usage.calls}")
 
 
 if __name__ == "__main__":
