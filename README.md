@@ -1,6 +1,6 @@
 # Multi-Agent Research Orchestrator
 
-[![CI](https://github.com/Muhammad-Ilyas146/Multi-Agent-Research-Orchestrator-/actions/workflows/ci.yml/badge.svg)](https://github.com/Muhammad-Ilyas146/Multi-Agent-Research-Orchestrator-/actions/workflows/ci.yml)
+[![CI](https://github.com/Muhammad-Ilyas146/research-orchestrator/actions/workflows/ci.yml/badge.svg)](https://github.com/Muhammad-Ilyas146/research-orchestrator/actions/workflows/ci.yml)
 
 A team of LangGraph agents that researches a topic and writes a report in which **every
 sentence cites a real source**. A planner, researcher, analyst, writer and critic work in a
