@@ -120,7 +120,7 @@ mode ([raw results](eval/results/eval.json)):
 **What this shows**
 
 - **The code checks do real work.** 5 of 8 first drafts failed the citation check
-  (between 64% and 85% of sentences cited) and were sent back. That is why the graph ends at
+  (68% to 83% of sentences cited) and were sent back. That is why the graph ends at
   98% coverage and the single call at 89%. No LLM call is spent on drafts that fail it.
 - **The loop did not make claims more accurate.** Support was 89% vs 93%; with 96 judged
   sentences per mode, that is a difference of 4 sentences, within noise. Reading the
