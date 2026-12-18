@@ -1,5 +1,11 @@
+.venv/
 venv/
 .env
 __pycache__/
 *.pyc
-.chroma/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+data/
+.cache/

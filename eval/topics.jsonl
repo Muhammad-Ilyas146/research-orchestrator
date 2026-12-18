@@ -1,0 +1,8 @@
+{"id": "jwst", "topic": "James Webb Space Telescope", "instructions": "Focus on the engineering challenges and the most significant discoveries so far."}
+{"id": "tarbela", "topic": "Tarbela Dam", "instructions": "Cover its construction, its role in Pakistan's power and irrigation, and sedimentation."}
+{"id": "transformer", "topic": "Transformer deep learning architecture", "instructions": "Explain attention, why it replaced recurrent networks, and its main limitations."}
+{"id": "li-ion", "topic": "Lithium-ion battery", "instructions": "Cover how it works, safety risks such as thermal runaway, and recycling."}
+{"id": "indus", "topic": "Indus Valley Civilisation", "instructions": "Cover its cities and urban planning, its script, and the theories about its decline."}
+{"id": "reef", "topic": "Great Barrier Reef", "instructions": "Focus on coral bleaching: causes, major bleaching events and protection efforts."}
+{"id": "panama", "topic": "Panama Canal", "instructions": "Cover how the locks work, the 2016 expansion, and water supply problems."}
+{"id": "rag", "topic": "Retrieval-augmented generation", "instructions": "Explain how it works, why it reduces hallucination, and its limitations."}

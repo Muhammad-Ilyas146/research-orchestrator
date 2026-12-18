@@ -1,122 +1,109 @@
 # Multi-Agent Research Orchestrator
 
-An autonomous multi-agent system using LangGraph that coordinates specialized AI agents to produce comprehensive research reports on any topic. 
+[![CI](https://github.com/Muhammad-Ilyas146/Multi-Agent-Research-Orchestrator-/actions/workflows/ci.yml/badge.svg)](https://github.com/Muhammad-Ilyas146/Multi-Agent-Research-Orchestrator-/actions/workflows/ci.yml)
 
-This project orchestrates four distinct AI personas (Researcher, Analyst, Writer, and Critic) in a cyclical workflow to iteratively research, draft, and refine a topic until a high-quality final report is generated.
+A team of LangGraph agents that researches a topic and writes a report in which **every
+sentence cites a real source**. A planner, researcher, analyst, writer and critic work in a
+loop; citations are checked in code, a person can approve the research plan before anything
+runs, and a crashed job resumes from its last step.
 
-## Features
+**Does the multi-agent loop beat a single LLM call?** The [evaluation](#evaluation) measures
+it on 8 topics instead of assuming it.
 
-- **Multi-Agent Coordination**: Built with LangGraph, managing state and context across multiple specialized agents.
-- **Local LLM Integration**: Uses LLaMA 3 via Ollama for entirely local, private, and cost-free inference.
-- **Memory Persistence**: Utilizes ChromaDB to store facts, research data, and past critiques across cycles.
-- **Cyclical Refinement**: A built-in "Critic" agent reviews drafts and forces revisions if the quality isn't up to par.
-- **FastAPI Backend**: Exposes the research workflow through asynchronous REST endpoints so it can be integrated into web clients or other services.
-
-## The Agents
-
-1. **Researcher**: Takes the input topic and desired instructions. Its sole job is to gather raw data, facts, and context. It does not write prose.
-2. **Analyst**: Reads the raw data from the Researcher and structures it into logical points, identifying themes and outlines.
-3. **Writer**: Takes the structured analysis and drafts a comprehensive, well-formatted Markdown report.
-4. **Critic**: Evaluates the Writer's draft against professional standards. If it approves, the workflow finishes. If it rejects, it provides actionable feedback, and the workflow routes back to the Researcher/Writer to improve the draft.
+## How it works
 
 ```mermaid
-graph TD
-    A[Start: Research Request] --> B(Researcher Agent)
-    B --> C(Analyst Agent)
-    C --> D(Writer Agent)
-    D --> E{Critic Agent}
-    E -- Rejects (Provides Feedback) --> B
-    E -- Approves --> F[End: Final Report]
+graph LR
+    P[Planner] --> R{Plan review<br/>optional}
+    R -- approved --> S[Researcher]
+    R -- rejected --> X((stop))
+    S --> A[Analyst] --> W[Writer] --> C{Critic}
+    C -- approved --> F[Finalize]
+    C -- citation or writing problems --> W
+    C -- missing information --> S
 ```
 
-## Tech Stack
+| Step | What it does |
+|---|---|
+| **Planner** | Turns the topic into 3-5 research questions and short search queries. |
+| **Plan review** | Optional. `interrupt()` pauses the graph until a person approves or edits the plan. |
+| **Researcher** | Searches Wikipedia (no key needed) or a folder of your own `.md`/`.txt` documents, splits articles into passages and ranks them with BM25. Each passage becomes a numbered source. |
+| **Analyst** | Extracts findings, each tied to source ids. Findings citing a source that doesn't exist are dropped in code. |
+| **Writer** | Writes Markdown where every factual sentence ends with `[S3]`-style citations. |
+| **Critic** | First, code checks: citations point to real sources, at least 85% of sentences are cited, the report is long enough. Only a draft that passes gets an LLM review. Missing information sends the job back to the Researcher with new queries; writing problems go back to the Writer only. After 2 revisions it stops and reports what is still open instead of silently approving. |
+| **Finalize** | Appends the list of sources actually cited, plus a quality summary. |
 
-- **Python** (3.10+)
-- **LangGraph & LangChain**: For agent orchestration and LLM wrappers.
-- **FastAPI**: For the API layer.
-- **ChromaDB**: For vector and document memory storage.
-- **Ollama**: To serve the LLaMA 3 model locally.
+**LangGraph features used:** typed state with reducers, conditional routing,
+`interrupt()` / `Command(resume=...)` for human approval, and `SqliteSaver` checkpoints, so
+a job that crashes (or a server that restarts) continues from the last completed step
+instead of starting over.
 
-## Setup and Installation
-
-### Prerequisites
-
-1. Install [Python 3.10+](https://www.python.org/downloads/).
-2. Install [Ollama](https://ollama.com/) and download the LLaMA 3 model:
-   ```bash
-   ollama run llama3
-   ```
-
-### Installation
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Muhammad-Ilyas146/Multi-Agent-Research-Orchestrator-.git
-   cd Multi-Agent-Research-Orchestrator-
-   ```
-
-2. Create and activate a virtual environment:
-   ```bash
-   # Windows
-   python -m venv venv
-   .\venv\Scripts\activate
-   
-   # Linux/macOS
-   python3 -m venv venv
-   source venv/bin/activate
-   ```
-
-3. Install the dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-## Usage
-
-### 1. Run the FastAPI Server
-
-Start the application backend:
+## Run it
 
 ```bash
-uvicorn main:app --reload
+pip install -e .
+cp .env.example .env        # set LLM_BASE_URL, LLM_API_KEY, LLM_MODEL
 ```
 
-The server will run on `http://127.0.0.1:8000`. You can visit `http://127.0.0.1:8000/docs` to see the automated Swagger UI.
+Works with any OpenAI-compatible endpoint: Gemini, OpenAI, Groq, or a local Ollama model
+(`LLM_BASE_URL=http://localhost:11434/v1`, no key).
 
-### 2. Start a Research Job
-
-Send a POST request to `/research` to kick off the autonomous agents:
+**Command line**
 
 ```bash
-curl -X 'POST' \
-  'http://127.0.0.1:8000/research' \
-  -H 'accept: application/json' \
-  -H 'Content-Type: application/json' \
-  -d '{
-  "topic": "The history and impact of the James Webb Space Telescope",
-  "instructions": "Focus on engineering challenges and atmospheric analysis of exoplanets."
-}'
+python -m research_orchestrator "Tarbela Dam" \
+    --instructions "Cover construction, power and irrigation, and sedimentation" --out report.md
+
+python -m research_orchestrator "Refund rules" --docs ./company-docs   # your own documents
+python -m research_orchestrator "Tarbela Dam" --review-plan            # approve the plan first
 ```
 
-The API will return a `job_id`.
-
-### 3. Check Status and Get Report
-
-The agents run in the background. Use the `job_id` to poll for the result:
+**API**
 
 ```bash
-curl -X 'GET' \
-  'http://127.0.0.1:8000/research/{YOUR_JOB_ID_HERE}' \
-  -H 'accept: application/json'
+uvicorn research_orchestrator.api:app      # or: docker build -t ro . && docker run -p 8000:8000 --env-file .env ro
 ```
 
-When the `status` changes to `"completed"`, the `report` field will contain the fully generated Markdown document.
+| Method | Path | |
+|---|---|---|
+| `POST` | `/research` | `{"topic", "instructions"?, "review_plan"?}` → `{"job_id"}` |
+| `GET` | `/research/{job_id}` | status, plan, step-by-step progress, report, sources, quality |
+| `POST` | `/research/{job_id}/plan` | `{"approve": true, "questions"?, "search_queries"?}` resumes a paused job |
+| `POST` | `/research/{job_id}/retry` | resumes a failed job from its last checkpoint |
+| `GET` | `/research` | recent jobs |
 
-### 4. Running the Local Test Script
+Jobs run in the background. Status moves through `queued → running →
+(awaiting_approval) → completed`, or `failed` / `rejected`.
 
-If you don't want to use the API, you can run the workflow directly via the provided test script:
+## Evaluation
+
+`python -m eval.run` (or the **Evaluation** workflow in GitHub Actions) runs 8 Wikipedia
+topics. For each topic the full graph runs, then a **single-call baseline** writes a report
+in one LLM call from the *same plan and the same first-round sources*, with no analyst and no
+critic. Both are scored the same way:
+
+- **Citation coverage and validity** are checked in code.
+- **Support:** an LLM judge reads up to 12 cited sentences per report next to the text of the
+  sources they cite, and labels each supported, partly supported or not supported.
+
+Results are published here after each run.
+
+## Tests
 
 ```bash
-python test.py
+pip install -e ".[dev]" && pytest
 ```
-This will print the agent logs and the final report directly to your console.
+
+The tests run offline with a scripted model and a small document folder. They cover the
+critic's routing (bad citations, missing information, revision limit), plan approval and
+rejection, resuming a failed job and resuming after a restart, the API, and the evaluation's
+scoring.
+
+## Limitations
+
+- Wikipedia is the only web source; adding another search API means one class with a
+  `search(query, k)` method.
+- The judge is an LLM and can be wrong; it only sees the cited passages, not the whole
+  article.
+- Reports are as good as the passages retrieved: if a fact is not in the top passages, the
+  writer is told to leave it out rather than guess.
