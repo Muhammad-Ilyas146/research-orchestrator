@@ -7,8 +7,10 @@ sentence cites a real source**. A planner, researcher, analyst, writer and criti
 loop; citations are checked in code, a person can approve the research plan before anything
 runs, and a crashed job resumes from its last step.
 
-**Does the multi-agent loop beat a single LLM call?** The [evaluation](#evaluation) measures
-it on 8 topics instead of assuming it.
+**Does the multi-agent loop beat a single LLM call?** The [evaluation](#evaluation) measured
+it on 8 topics. Short answer: the loop raised the share of cited sentences from 89% to 98%,
+but did not make the cited claims more accurate (89% vs 93% supported), and it cost 3× the
+LLM calls. Details and what it means are below.
 
 ## How it works
 
@@ -86,7 +88,56 @@ critic. Both are scored the same way:
 - **Support:** an LLM judge reads up to 12 cited sentences per report next to the text of the
   sources they cite, and labels each supported, partly supported or not supported.
 
-Results are published here after each run.
+### Results
+
+`gemini-3.5-flash-lite` for every role and for the judge, 8 topics, 96 judged sentences per
+mode ([raw results](eval/results/eval.json)):
+
+| 8 topics | Single LLM call | Multi-agent graph |
+|---|---|---|
+| Sentences that cite a source | 89% | **98%** |
+| Citations pointing to a real source | 100% | 100% |
+| Cited sentences supported by the source (judge) | **93%** | 89% |
+| ... partly supported | 5% | 8% |
+| ... not supported | 2% | 3% |
+| Words per report | 544 | 485 |
+| Sources per report | 9.9 | 10.5 |
+| LLM calls per report | **2.0** | 6.5 |
+| Seconds per report | **9** | 30 |
+| Approved by the critic | – | 6/8 (avg 1.1 revisions) |
+
+| Topic | Single LLM call | Multi-agent graph | Critic |
+|---|---|---|---|
+| jwst | 74% cited, 11/12 supported | 96% cited, 11/12 supported | revision limit, 2 revisions |
+| tarbela | 95% cited, 9/12 supported | 94% cited, 11/12 supported | approved, 1 revision |
+| transformer | 100% cited, 12/12 supported | 95% cited, 11/12 supported | approved, 0 revisions |
+| li-ion | 76% cited, 11/12 supported | 97% cited, 10/12 supported | approved, 2 revisions |
+| indus | 86% cited, 12/12 supported | 100% cited, 12/12 supported | approved, 2 revisions |
+| reef | 84% cited, 10/12 supported | 100% cited, 10/12 supported | approved, 0 revisions |
+| panama | 96% cited, 12/12 supported | 100% cited, 10/12 supported | revision limit, 2 revisions |
+| rag | 100% cited, 12/12 supported | 100% cited, 10/12 supported | approved, 0 revisions |
+
+**What this shows**
+
+- **The code checks do real work.** 5 of 8 first drafts failed the citation check
+  (between 64% and 85% of sentences cited) and were sent back. That is why the graph ends at
+  98% coverage and the single call at 89%. No LLM call is spent on drafts that fail it.
+- **The loop did not make claims more accurate.** Support was 89% vs 93%; with 96 judged
+  sentences per mode, that is a difference of 4 sentences, within noise. Reading the
+  unsupported ones points to a side effect: to pass the coverage check, the writer attached
+  citations to framing sentences such as *"The Tarbela Dam stands as a foundational pillar
+  of Pakistan's water and energy infrastructure"*, which the source does not literally state.
+- **Neither mode cited a source that doesn't exist** once the sources were numbered in the
+  prompt, so the validity check never fired in this run (it is still tested).
+- **The critic's "missing information" route was used twice** (JWST, lithium-ion), adding
+  2-3 sources each time.
+- **Cost:** 3.25× the LLM calls and about 3× the time.
+
+**Takeaway:** with good retrieval and a capable model, one well-prompted call already writes
+a mostly well-supported report. The multi-agent loop is worth it when every sentence must be
+traceable (audits, compliance, customer-facing answers), not as a general accuracy boost.
+The next experiment is to let the writer drop framing sentences instead of citing them, and
+re-measure support.
 
 ## Tests
 

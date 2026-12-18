@@ -1,0 +1,434 @@
+{
+    "model": "gemini-3.5-flash-lite",
+    "summary": {
+        "single_call": {
+            "coverage": 0.8885747354497354,
+            "validity": 1.0,
+            "invalid_citations": 0,
+            "supported": 0.9270833333333334,
+            "partial": 0.052083333333333336,
+            "unsupported": 0.020833333333333332,
+            "judged_sentences": 96,
+            "words": 544.125,
+            "sources": 9.875,
+            "llm_calls": 2,
+            "seconds": 8.6625
+        },
+        "graph": {
+            "coverage": 0.9775918042655659,
+            "validity": 1.0,
+            "invalid_citations": 0,
+            "supported": 0.8854166666666666,
+            "partial": 0.08333333333333333,
+            "unsupported": 0.03125,
+            "judged_sentences": 96,
+            "words": 485.125,
+            "sources": 10.5,
+            "llm_calls": 6.5,
+            "seconds": 29.8125,
+            "approved_by_critic": 6,
+            "revisions": 1.125
+        }
+    },
+    "rows": [
+        {
+            "id": "jwst",
+            "graph": {
+                "coverage": 0.9583333333333334,
+                "validity": 1.0,
+                "words": 648,
+                "invalid_citations": 0,
+                "seconds": 34.6,
+                "llm_calls": 9,
+                "judge": {
+                    "judged": 12,
+                    "supported": 11,
+                    "partial": 0,
+                    "unsupported": 1,
+                    "examples": [
+                        "The James Webb Space Telescope (JWST) required overcoming formidable engineering hurdles during its development [S2]."
+                    ]
+                },
+                "approved": false,
+                "revisions": 2,
+                "sources": 15,
+                "log": [
+                    "plan: 4 questions, 4 queries",
+                    "research: +12 sources (12 total)",
+                    "analyst: 9 findings",
+                    "writer: draft 1, 623 words",
+                    "critic: rewrite \u2014 Only 20/24 sentences cite a source. Cite or remove these:\n  - The James Webb Spa",
+                    "writer: draft 2, 596 words",
+                    "critic: research_more",
+                    "research: +3 sources (15 total)",
+                    "analyst: 10 findings",
+                    "writer: draft 3, 664 words",
+                    "critic: rewrite (revision limit reached, finalizing)",
+                    "finalize: coverage 96%, validity 100%"
+                ]
+            },
+            "single_call": {
+                "coverage": 0.7407407407407407,
+                "validity": 1.0,
+                "words": 678,
+                "invalid_citations": 0,
+                "seconds": 6.3,
+                "llm_calls": 2,
+                "judge": {
+                    "judged": 12,
+                    "supported": 11,
+                    "partial": 1,
+                    "unsupported": 0,
+                    "examples": []
+                },
+                "sources": 12
+            },
+            "model": "gemini-3.5-flash-lite"
+        },
+        {
+            "id": "tarbela",
+            "graph": {
+                "coverage": 0.9444444444444444,
+                "validity": 1.0,
+                "words": 474,
+                "invalid_citations": 0,
+                "seconds": 19.8,
+                "llm_calls": 5,
+                "judge": {
+                    "judged": 12,
+                    "supported": 11,
+                    "partial": 0,
+                    "unsupported": 1,
+                    "examples": [
+                        "The Tarbela Dam stands as a foundational pillar of Pakistan's water and energy infrastructure [S4][S5]."
+                    ]
+                },
+                "approved": true,
+                "revisions": 1,
+                "sources": 9,
+                "log": [
+                    "plan: 3 questions, 3 queries",
+                    "research: +9 sources (9 total)",
+                    "analyst: 10 findings",
+                    "writer: draft 1, 483 words",
+                    "critic: rewrite \u2014 Only 15/18 sentences cite a source. Cite or remove these:\n  - This report provid",
+                    "writer: draft 2, 485 words",
+                    "critic: approve",
+                    "finalize: coverage 94%, validity 100%"
+                ]
+            },
+            "single_call": {
+                "coverage": 0.9523809523809523,
+                "validity": 1.0,
+                "words": 493,
+                "invalid_citations": 0,
+                "seconds": 7.2,
+                "llm_calls": 2,
+                "judge": {
+                    "judged": 12,
+                    "supported": 9,
+                    "partial": 1,
+                    "unsupported": 2,
+                    "examples": [
+                        "During this period, water remained diverted through the diversion channel, and diversion tunnels were built by the end of the stage [S2].",
+                        "This phase took 3 years to complete [S2]."
+                    ]
+                },
+                "sources": 9
+            },
+            "model": "gemini-3.5-flash-lite"
+        },
+        {
+            "id": "transformer",
+            "graph": {
+                "coverage": 0.9473684210526315,
+                "validity": 1.0,
+                "words": 391,
+                "invalid_citations": 0,
+                "seconds": 16.4,
+                "llm_calls": 4,
+                "judge": {
+                    "judged": 12,
+                    "supported": 11,
+                    "partial": 1,
+                    "unsupported": 0,
+                    "examples": []
+                },
+                "approved": true,
+                "revisions": 0,
+                "sources": 12,
+                "log": [
+                    "plan: 3 questions, 4 queries",
+                    "research: +12 sources (12 total)",
+                    "analyst: 4 findings",
+                    "writer: draft 1, 411 words",
+                    "critic: approve",
+                    "finalize: coverage 95%, validity 100%"
+                ]
+            },
+            "single_call": {
+                "coverage": 1.0,
+                "validity": 1.0,
+                "words": 403,
+                "invalid_citations": 0,
+                "seconds": 6.1,
+                "llm_calls": 2,
+                "judge": {
+                    "judged": 12,
+                    "supported": 12,
+                    "partial": 0,
+                    "unsupported": 0,
+                    "examples": []
+                },
+                "sources": 12
+            },
+            "model": "gemini-3.5-flash-lite"
+        },
+        {
+            "id": "li-ion",
+            "graph": {
+                "coverage": 0.9705882352941176,
+                "validity": 1.0,
+                "words": 713,
+                "invalid_citations": 0,
+                "seconds": 48.4,
+                "llm_calls": 10,
+                "judge": {
+                    "judged": 12,
+                    "supported": 10,
+                    "partial": 1,
+                    "unsupported": 1,
+                    "examples": [
+                        "Lithium-ion batteries are widely used for energy storage [S1]."
+                    ]
+                },
+                "approved": true,
+                "revisions": 2,
+                "sources": 11,
+                "log": [
+                    "plan: 3 questions, 3 queries",
+                    "research: +9 sources (9 total)",
+                    "analyst: 10 findings",
+                    "writer: draft 1, 575 words",
+                    "critic: rewrite \u2014 Only 21/29 sentences cite a source. Cite or remove these:\n  - Lithium-ion batter",
+                    "writer: draft 2, 556 words",
+                    "critic: research_more",
+                    "research: +2 sources (11 total)",
+                    "analyst: 15 findings",
+                    "writer: draft 3, 744 words",
+                    "critic: approve",
+                    "finalize: coverage 97%, validity 100%"
+                ]
+            },
+            "single_call": {
+                "coverage": 0.76,
+                "validity": 1.0,
+                "words": 524,
+                "invalid_citations": 0,
+                "seconds": 4.9,
+                "llm_calls": 2,
+                "judge": {
+                    "judged": 12,
+                    "supported": 11,
+                    "partial": 1,
+                    "unsupported": 0,
+                    "examples": []
+                },
+                "sources": 9
+            },
+            "model": "gemini-3.5-flash-lite"
+        },
+        {
+            "id": "indus",
+            "graph": {
+                "coverage": 1.0,
+                "validity": 1.0,
+                "words": 470,
+                "invalid_citations": 0,
+                "seconds": 55.5,
+                "llm_calls": 8,
+                "judge": {
+                    "judged": 12,
+                    "supported": 12,
+                    "partial": 0,
+                    "unsupported": 0,
+                    "examples": []
+                },
+                "approved": true,
+                "revisions": 2,
+                "sources": 9,
+                "log": [
+                    "plan: 3 questions, 3 queries",
+                    "research: +9 sources (9 total)",
+                    "analyst: 11 findings",
+                    "writer: draft 1, 559 words",
+                    "critic: rewrite \u2014 Only 17/25 sentences cite a source. Cite or remove these:\n  - This report explor",
+                    "writer: draft 2, 494 words",
+                    "critic: rewrite",
+                    "writer: draft 3, 483 words",
+                    "critic: approve",
+                    "finalize: coverage 100%, validity 100%"
+                ]
+            },
+            "single_call": {
+                "coverage": 0.8571428571428571,
+                "validity": 1.0,
+                "words": 543,
+                "invalid_citations": 0,
+                "seconds": 8.1,
+                "llm_calls": 2,
+                "judge": {
+                    "judged": 12,
+                    "supported": 12,
+                    "partial": 0,
+                    "unsupported": 0,
+                    "examples": []
+                },
+                "sources": 9
+            },
+            "model": "gemini-3.5-flash-lite"
+        },
+        {
+            "id": "reef",
+            "graph": {
+                "coverage": 1.0,
+                "validity": 1.0,
+                "words": 357,
+                "invalid_citations": 0,
+                "seconds": 16.7,
+                "llm_calls": 4,
+                "judge": {
+                    "judged": 12,
+                    "supported": 10,
+                    "partial": 2,
+                    "unsupported": 0,
+                    "examples": []
+                },
+                "approved": true,
+                "revisions": 0,
+                "sources": 9,
+                "log": [
+                    "plan: 3 questions, 3 queries",
+                    "research: +9 sources (9 total)",
+                    "analyst: 5 findings",
+                    "writer: draft 1, 375 words",
+                    "critic: approve",
+                    "finalize: coverage 100%, validity 100%"
+                ]
+            },
+            "single_call": {
+                "coverage": 0.84,
+                "validity": 1.0,
+                "words": 622,
+                "invalid_citations": 0,
+                "seconds": 9.7,
+                "llm_calls": 2,
+                "judge": {
+                    "judged": 12,
+                    "supported": 10,
+                    "partial": 2,
+                    "unsupported": 0,
+                    "examples": []
+                },
+                "sources": 9
+            },
+            "model": "gemini-3.5-flash-lite"
+        },
+        {
+            "id": "panama",
+            "graph": {
+                "coverage": 1.0,
+                "validity": 1.0,
+                "words": 439,
+                "invalid_citations": 0,
+                "seconds": 27.5,
+                "llm_calls": 7,
+                "judge": {
+                    "judged": 12,
+                    "supported": 10,
+                    "partial": 2,
+                    "unsupported": 0,
+                    "examples": []
+                },
+                "approved": false,
+                "revisions": 2,
+                "sources": 11,
+                "log": [
+                    "plan: 3 questions, 4 queries",
+                    "research: +11 sources (11 total)",
+                    "analyst: 9 findings",
+                    "writer: draft 1, 449 words",
+                    "critic: rewrite \u2014 Only 15/18 sentences cite a source. Cite or remove these:\n  - This report examin",
+                    "writer: draft 2, 452 words",
+                    "critic: rewrite",
+                    "writer: draft 3, 457 words",
+                    "critic: rewrite (revision limit reached, finalizing)",
+                    "finalize: coverage 100%, validity 100%"
+                ]
+            },
+            "single_call": {
+                "coverage": 0.9583333333333334,
+                "validity": 1.0,
+                "words": 594,
+                "invalid_citations": 0,
+                "seconds": 9.2,
+                "llm_calls": 2,
+                "judge": {
+                    "judged": 12,
+                    "supported": 12,
+                    "partial": 0,
+                    "unsupported": 0,
+                    "examples": []
+                },
+                "sources": 11
+            },
+            "model": "gemini-3.5-flash-lite"
+        },
+        {
+            "id": "rag",
+            "graph": {
+                "coverage": 1.0,
+                "validity": 1.0,
+                "words": 389,
+                "invalid_citations": 0,
+                "seconds": 19.6,
+                "llm_calls": 5,
+                "judge": {
+                    "judged": 12,
+                    "supported": 10,
+                    "partial": 2,
+                    "unsupported": 0,
+                    "examples": []
+                },
+                "approved": true,
+                "revisions": 0,
+                "sources": 8,
+                "log": [
+                    "plan: 3 questions, 3 queries",
+                    "research: +8 sources (8 total)",
+                    "analyst: 4 findings",
+                    "writer: draft 1, 406 words",
+                    "critic: approve",
+                    "finalize: coverage 100%, validity 100%"
+                ]
+            },
+            "single_call": {
+                "coverage": 1.0,
+                "validity": 1.0,
+                "words": 496,
+                "invalid_citations": 0,
+                "seconds": 17.8,
+                "llm_calls": 2,
+                "judge": {
+                    "judged": 12,
+                    "supported": 12,
+                    "partial": 0,
+                    "unsupported": 0,
+                    "examples": []
+                },
+                "sources": 8
+            },
+            "model": "gemini-3.5-flash-lite"
+        }
+    ]
+}
