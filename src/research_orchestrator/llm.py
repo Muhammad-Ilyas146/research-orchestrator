@@ -108,8 +108,16 @@ class OpenAICompatibleLLM(BaseLLM):
             self._last_call = time.monotonic()
 
     def _complete(self, system: str, user: str, role: str) -> str:
-        from openai import RateLimitError
+        from openai import (
+            APIConnectionError,
+            APITimeoutError,
+            InternalServerError,
+            RateLimitError,
+        )
 
+        # Rate limits and temporary provider outages (429, 5xx, dropped connections) are
+        # waited out with growing pauses; anything else is a real error and raised at once.
+        transient = (RateLimitError, InternalServerError, APIConnectionError, APITimeoutError)
         for attempt in range(self.max_rate_limit_waits + 1):
             self._throttle()
             try:
@@ -122,9 +130,9 @@ class OpenAICompatibleLLM(BaseLLM):
                     ],
                 )
                 break
-            except RateLimitError as exc:
+            except transient as exc:
                 if attempt == self.max_rate_limit_waits:
-                    raise LLMError(f"rate limited {attempt + 1} times: {exc}") from exc
+                    raise LLMError(f"{type(exc).__name__} {attempt + 1} times: {exc}") from exc
                 time.sleep(min(60, 10 * (attempt + 1)))
         u = resp.usage
         self.usage.add(role, u.prompt_tokens if u else 0, u.completion_tokens if u else 0)
